@@ -4,9 +4,9 @@
 
 
 static inline uint64_t _fnv1a_64_append( uint64_t hash,
-                                         uint8_t *data, size_t len )
+                                         const uint8_t *data, size_t len )
 {
-    uint8_t *end = data + len;
+    const uint8_t *end = data + len;
 
     while ( data < end ) {
         hash ^= (uint64_t)(*data++);
@@ -20,12 +20,12 @@ static inline uint64_t _fnv1a_64_append( uint64_t hash,
     return hash;
 }
 
-uint64_t fnv1a_64_append( uint64_t hash, uint8_t *data, size_t len )
+uint64_t fnv1a_64_append( uint64_t hash, const uint8_t *data, size_t len )
 {
     return _fnv1a_64_append( hash, data, len );
 }
 
-uint64_t fnv1a_64( uint8_t *data, size_t len )
+uint64_t fnv1a_64( const uint8_t *data, size_t len )
 {
     uint64_t hash = 0xcbf29ce484222325; // 14695981039346656037
     return _fnv1a_64_append( hash, data, len );

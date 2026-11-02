@@ -55,7 +55,7 @@
  */
 
 // append to an already calculated hash value
-uint64_t fnv1a_64_append( uint64_t hash, uint8_t *data, size_t len );
+uint64_t fnv1a_64_append( uint64_t hash, const uint8_t *data, size_t len );
 
 // calculate the 64-bit FNV hash on a buffer
-uint64_t fnv1a_64( uint8_t *data, size_t len );
+uint64_t fnv1a_64( const uint8_t *data, size_t len );

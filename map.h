@@ -60,7 +60,7 @@ extern map_t *new_map( hash_fct hash, same_fct same,
                                         uint32_t size, uint32_t collisions );
 
 // free an existing map. If needed, keys and data must be freed separately (see
-// map_process).
+// map_process). The call returns 0 in case of success, -1 otherwise.
 extern int map_free(map_t *map );
 
 // insert a new entry in the map. It returns true if the entry was inserted, or
@@ -69,7 +69,7 @@ extern int map_free(map_t *map );
 //_map) or if the map requires a re-allocation that failed (no memory).
 extern bool map_insert_entry( map_t *map, const void *key, const void *value );
 
-// uodate an exsiting entry in the map. It returns true if the entry was
+// uodate an existing entry in the map. It returns true if the entry was
 // updated or false, which can only happen if the key is NULL or an entry did
 // not exists for that key. In case of success, if the argument previous is not
 // null, the value previously associated with the key is returned (which can be
