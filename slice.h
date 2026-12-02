@@ -120,6 +120,13 @@ extern size_t slice_item_size( const slice_t * slice );
 // return a void pointer pointing to the item at position given by index
 extern void *slice_item_at( const slice_t *slice, size_t index );
 
+// return the first index at which an object has been stored in slice or -1 if
+// the object is not found. The argument data is the address of the object to
+// find. Object comparison is done byte per byte, for each byte up to item_size.
+// Warning: A data structure with unaligned fields (gaps) may be seen as not
+// matching another data structure evem if the actual fields are the same.
+extern ssize_t slice_find_item_index( const slice_t *slice, const void *data );
+
 // slice_write_item_at makes a copy of the data pointed to by the void pointer
 // data into the slice array at the given index. The index must be less than
 // the current slice length to succeed (use instead slice_append_item to write
@@ -178,7 +185,7 @@ extern void *slice_free_save_data( slice_t *slice );
 // freeing slices containing objects that must be cleaned before disposal.
 extern int slice_discard( slice_t *slice, void (*f)( void *) );
 
-// slice_reinitialize moves the slice bacj to its initial state, by first
+// slice_reinitialize moves the slice back to its initial state, by first
 // passing a pointer to each item in the slice to the function f before
 // resetting the slice lenght to 0. This can be used to free complex objects
 // in the slice or save the itens somewhere before resetting the slice length
@@ -206,6 +213,13 @@ extern bool slice_sort_items( slice_t *slice, comp_fct cmp );
 // pointer value, not the pointer to pointer value as it would be with a call
 // to slice_item_at.
 extern void * pointer_slice_item_at( const slice_t *slice, size_t index );
+
+// Similar to slice_find_item_index for pointer slices. The argument data is a
+// pointer to an object whose pointer has been previously stored in the slice.
+// It return the index at which the pointer to that object wasn stored or -1 if
+// the pointer is not found.
+extern ssize_t pointer_slice_find_item_index( const slice_t *slice,
+                                              const void *data );
 
 // Similar to slice_write_item_at for pointer slices. The argument data is
 // the pointer to write, not a pointer to the pointer as it would be with a
@@ -238,8 +252,8 @@ extern void pointer_slice_process_items( const slice_t *slice,
 extern int pointer_slice_discard( slice_t *slice, void (*f)( void *) );
 
 // pointer_slice_reinitialize is similar to slice_reinitialize except that
-// the function f takes the pointer in slice in slice instead of a pointer
-// to the object in slice.
+// the function f takes a pointer in slice instead of a pointer to the object
+// in slice.
 extern int pointer_slice_reinitialize( slice_t *slice, void (*f)( void *) );
 
 // similar to slice_free except that it first frees all pointers in the slice

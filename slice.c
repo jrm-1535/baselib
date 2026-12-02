@@ -142,6 +142,32 @@ extern int slice_write_item_at( slice_t *slice,
     return 0;
 }
 
+extern ssize_t pointer_slice_find_item_index( const slice_t *slice,
+                                              const void *data )
+{
+    if ( NULL == slice ) return -1;     // searched pointer may be NULL
+    size_t len =  _slice_len( slice );
+    for ( size_t i = 0; i < len; ++i ) {
+        if ( *(void **)_slice_item_at( slice, i ) == data ) {
+            return (ssize_t)i;
+        }
+    }
+    return -1;
+}
+
+extern ssize_t slice_find_item_index( const slice_t *slice, const void *data )
+{
+    if ( NULL == slice || NULL == data ) return -1;
+    size_t len =  _slice_len( slice );
+    for ( size_t i = 0; i < len; ++i ) {
+        if ( 0 == memcmp( _slice_item_at( slice, i ), data,
+                          _vector_item_size( slice->vector ) ) ) {
+            return (ssize_t)i;
+        }
+    }
+    return -1;
+}
+
 extern int pointer_slice_write_item_at( slice_t *slice,
                                         size_t index, const void * data )
 {
