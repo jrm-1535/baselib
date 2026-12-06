@@ -206,17 +206,18 @@ extern vector_t *vector_grow( vector_t *vector )
     } else {                        // make separate vector with new data
         data = malloc( vector->item_size * number );
         if ( NULL == data ) return NULL;
-
-        --vector->ref_count;        // remove 1 reference from parent vector
-
-        size_t item_size = vector->item_size;
-        vector = malloc( sizeof(vector_t) );    // switch to new vector
-        if ( NULL == vector ) {
+        vector_t *new_vector = malloc( sizeof(vector_t) );
+        if ( NULL == new_vector ) {
             free( data );
             return NULL;
         }
-        vector->ref_count = 1;
-        vector->item_size = item_size;
+
+        --vector->ref_count;        // remove 1 reference from parent vector
+
+        memcpy( data, vector->data, vector->item_size * vector->number );
+        new_vector->ref_count = 1;
+        new_vector->item_size = vector->item_size;
+        vector = new_vector;
     }
     vector->data = data;
     vector->number = number;
